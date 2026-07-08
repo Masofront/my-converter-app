@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبدل یکپارچه</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            background: white;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #6200EE;
+            font-size: 24px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #6200EE;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #3700B3;
+        }
+        #result {
+            margin-top: 16px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #6200EE;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔄 مبدل یکپارچه</h1>
+    
+    <input type="number" id="inputValue" placeholder="مقدار را وارد کن...">
+    
+    <select id="fromUnit">
+        <option value="m">متر</option>
+        <option value="cm">سانتی‌متر</option>
+        <option value="km">کیلومتر</option>
+    </select>
+    
+    <select id="toUnit">
+        <option value="m">متر</option>
+        <option value="cm">سانتی‌متر</option>
+        <option value="km">کیلومتر</option>
+    </select>
+    
+    <button onclick="convert()">🔄 تبدیل کن</button>
+    
+    <div id="result">نتیجه: -</div>
+</div>
+
+<script>
+    function convert() {
+        var value = document.getElementById('inputValue').value;
+        var from = document.getElementById('fromUnit').value;
+        var to = document.getElementById('toUnit').value;
+        
+        if (value === '') {
+            document.getElementById('result').innerHTML = '⚠️ لطفاً عدد وارد کن';
+            return;
+        }
+        
+        value = parseFloat(value);
+        
+        // اول همه چیز رو به متر تبدیل کن
+        var inMeters;
+        switch(from) {
+            case 'm': inMeters = value; break;
+            case 'cm': inMeters = value / 100; break;
+            case 'km': inMeters = value * 1000; break;
+            default: inMeters = value;
+        }
+        
+        // بعد از متر به واحد مقصد تبدیل کن
+        var result;
+        switch(to) {
+            case 'm': result = inMeters; break;
+            case 'cm': result = inMeters * 100; break;
+            case 'km': result = inMeters / 1000; break;
+            default: result = inMeters;
+        }
+        
+        document.getElementById('result').innerHTML = 'نتیجه: ' + result;
+    }
+</script>
+
+</body>
+</html>
